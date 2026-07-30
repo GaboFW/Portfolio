@@ -9,3 +9,22 @@ $("btn-ver").addEventListener("click", () => {
 });
 
 $("year").textContent = new Date().getFullYear();
+
+const linkEmail = $("link-email");
+
+linkEmail.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    try {
+        await navigator.clipboard.writeText(linkEmail.textContent);
+
+        const textoOriginal = linkEmail.textContent;
+        linkEmail.textContent = "¡Copiado!";
+
+        setTimeout(() => {
+            linkEmail.textContent = textoOriginal;
+        }, 1500);
+    } catch (err) {
+        console.error("No se pudo copiar el email:", err);
+    }
+});
